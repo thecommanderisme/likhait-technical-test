@@ -33,6 +33,10 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
   const validateForm = (): boolean => {
     const newErrors: Partial<ExpenseFormData> = {};
 
+    if (formData.date && formData.date > new Date().toISOString().split("T")[0]) {
+      newErrors.date = "Expense date cannot be in the future";
+    }
+
     if (!formData.amount || Number(formData.amount) <= 0) {
       newErrors.amount = "Amount must be greater than 0";
     }
